@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Manda ✨ — Catatan Perasaan & Lagu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        blush: {
+                            50: '#fff5f7',
+                            100: '#ffe4ea',
+                            200: '#fecdd8',
+                            300: '#fda4b8',
+                            400: '#fb7192',
+                            500: '#f43f6e',
+                            600: '#e11d54',
+                        },
+                        cream: '#fdfbf7',
+                        night: '#12101a',
+                        nightCard: '#1c1929',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-slow': 'float 9s ease-in-out infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                        'pulse-soft': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-14px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Glassmorphism & Subtle Effects */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+        }
+
+        .dark .glass-card {
+            background: rgba(28, 25, 41, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Aesthetic Monochrome Vinyl Disc (BFIAFL / The 1975 Minimalist Vibe) */
+        .vinyl-grooves {
+            background:
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.14) 0%, transparent 45%),
+                repeating-radial-gradient(
+                    circle at 50% 50%,
+                    #111113 0px,
+                    #111113 2px,
+                    #242429 3px,
+                    #141417 4px
+                );
+            box-shadow:
+                0 20px 40px -12px rgba(15, 23, 42, 0.45),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+        }
+
+        .vinyl-sheen {
+            background: conic-gradient(
+                from 35deg at 50% 50%,
+                transparent 0deg,
+                rgba(255, 255, 255, 0.18) 38deg,
+                transparent 80deg,
+                transparent 180deg,
+                rgba(255, 255, 255, 0.14) 218deg,
+                transparent 265deg
+            );
+        }
+
+        @keyframes vinylSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .animate-vinyl-spin {
+            animation: vinylSpin 14s linear infinite;
+        }
+
+        .vinyl-paused {
+            animation-play-state: paused;
+        }
+
+        /* Equalizer Animation */
+        .eq-bar {
+            width: 3px;
+            border-radius: 9999px;
+            transition: height 0.2s ease;
+        }
+        .eq-playing .eq-bar:nth-child(1) { animation: eq1 0.8s ease-in-out infinite; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eq2 0.6s ease-in-out infinite; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eq3 0.9s ease-in-out infinite; }
+        .eq-playing .eq-bar:nth-child(4) { animation: eq4 0.7s ease-in-out infinite; }
+
+        @keyframes eq1 { 0%, 100% { height: 6px; } 50% { height: 18px; } }
+        @keyframes eq2 { 0%, 100% { height: 14px; } 50% { height: 5px; } }
+        @keyframes eq3 { 0%, 100% { height: 8px; } 50% { height: 20px; } }
+        @keyframes eq4 { 0%, 100% { height: 16px; } 50% { height: 7px; } }
+
+        /* Floating Reaction Hearts */
+        @keyframes floatHeartUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.8) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-130px) scale(1.4) rotate(15deg);
+            }
+        }
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            animation: floatHeartUp 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(244, 63, 110, 0.25);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(244, 63, 110, 0.45);
+        }
+    </style>
+</head>
+        <!-- FEATURED SPOTIFY PLAYER SECTION (AESTHETIC VINYL & SPOTIFY EMBED) -->
+        <section id="spotify-player-card" class="pb-12 sm:pb-16 scroll-mt-24">
+            <div class="glass-card rounded-[2rem] p-6 sm:p-9 shadow-xl shadow-blush-500/5 border border-white/80 dark:border-white/10 relative overflow-hidden">
+                <!-- Warm Ambient Glow Behind Vinyl -->
+                <div class="absolute -top-20 -left-20 w-72 h-72 bg-amber-200/45 dark:bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 right-10 w-80 h-80 bg-blush-200/40 dark:bg-purple-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
+                    
+                    <!-- Left Column: Aesthetic Monochrome Vinyl & Album Sleeve (The 1975 BFIAFL Style) -->
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                        <div class="relative w-64 sm:w-72 h-52 sm:h-56 flex items-center select-none group">
+                            
+                            <!-- Spinning Vinyl Disc Peeking Out on the Right -->
+                            <div id="vinylDisc" onclick="toggleVinylSpin()" title="Klik piringan hitam untuk menjeda/memutar animasi" class="cursor-pointer absolute right-1 sm:right-2 w-44 sm:w-48 h-44 sm:h-48 rounded-full vinyl-grooves animate-vinyl-spin flex items-center justify-center transition-transform duration-500 group-hover:translate-x-2">
+                                <!-- Light reflection sheen -->
+                                <div class="absolute inset-0 rounded-full vinyl-sheen pointer-events-none"></div>
+                                <!-- Inner Silver Rim -->
+                                <div class="w-20 h-20 rounded-full border border-white/20 flex items-center justify-center">
+                                    <!-- Center Monochrome Record Label -->
+                                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-stone-100 via-zinc-200 to-stone-300 text-zinc-900 flex flex-col items-center justify-center text-center p-1.5 shadow-inner border border-zinc-400/40">
+                                        <span class="text-[6px] font-bold tracking-[0.2em] uppercase text-zinc-500">THE 1975</span>
+                                        <span class="font-serif italic font-bold text-[8.5px] leading-tight text-zinc-900 mt-0.5 line-clamp-1" id="vinylCenterTitle">About You</span>
+                                        <!-- Spindle Hole -->
+                                        <div class="w-2.5 h-2.5 rounded-full bg-zinc-900 border border-zinc-400 mt-1 shadow-inner"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Minimalist Monochrome Album Sleeve (BFIAFL Aesthetic) -->
+                            <div class="relative z-10 w-44 sm:w-48 h-44 sm:h-48 rounded-2xl bg-gradient-to-br from-zinc-900 via-neutral-800 to-stone-900 text-stone-100 p-4 shadow-2xl border border-white/15 flex flex-col justify-between overflow-hidden">
+                                <!-- Subtle Film Grain & Monochrome Horizon Art -->
+                                <div class="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_70%_25%,rgba(255,255,255,0.45),transparent_60%)] pointer-events-none"></div>
+                                <div class="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-black/80 via-zinc-900/40 to-transparent pointer-events-none"></div>
+
+                                <!-- Top Minimalist Sleeve Header -->
+                                <div class="relative z-10 flex items-start justify-between">
+                                    <div>
+                                        <p class="text-[8px] tracking-[0.28em] uppercase text-stone-400 font-semibold">THE 1975</p>
+                                        <p class="text-[7px] tracking-[0.14em] uppercase text-stone-400/80 mt-0.5">BFIAFL • TRACK 11</p>
+                                    </div>
+                                    <!-- Iconic Minimalist Rectangle Motif -->
+                                    <div class="w-3.5 h-5 border border-stone-300/75 rounded-[1px]"></div>
+                                </div>
+
+                                <!-- Center Artistic Silhouette / Waves -->
+                                <div class="relative z-10 my-auto flex items-center justify-center">
+                                    <svg class="w-24 h-12 text-stone-200/85" viewBox="0 0 120 50" fill="none">
+                                        <path d="M5 36 Q 30 16, 60 32 T 115 26" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+                                        <path d="M12 42 Q 42 24, 72 38 T 112 34" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.45"/>
+                                        <circle cx="84" cy="15" r="5" fill="currentColor" opacity="0.8"/>
+                                    </svg>
+                                </div>
+
+                                <!-- Bottom Sleeve Typography -->
+                                <div class="relative z-10 flex items-end justify-between">
+                                    <div>
+                                        <p id="sleeveTrackTitle" class="font-serif italic text-base leading-none text-white">About You</p>
+                                        <p id="sleeveArtistName" class="text-[9px] tracking-wider uppercase text-stone-400 mt-1">Untuk Manda</p>
+                                    </div>
+                                    <!-- Live Equalizer Bars -->
+                                    <div id="vinylEq" class="eq-playing flex items-end gap-[2.5px] h-4 pb-0.5">
+                                        <span class="eq-bar bg-stone-200 h-2"></span>
+                                        <span class="eq-bar bg-stone-200 h-3.5"></span>
+                                        <span class="eq-bar bg-stone-200 h-2.5"></span>
+                                        <span class="eq-bar bg-stone-200 h-3"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Minimalist Tonearm Needle Accent -->
+                            <div class="hidden sm:block absolute -top-2 right-0 z-20 pointer-events-none opacity-85">
+                                <svg class="w-16 h-24 text-slate-400 dark:text-slate-300 drop-shadow" viewBox="0 0 64 96" fill="none">
+                                    <circle cx="48" cy="14" r="7" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.5"/>
+                                    <circle cx="48" cy="14" r="2.5" fill="currentColor"/>
+                                    <path d="M48 14 L38 56 L26 74" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="21" y="72" width="7" height="11" rx="1.5" transform="rotate(32 21 72)" fill="currentColor"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 flex items-center gap-1.5">
+                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span>Piringan hitam • Klik piringan untuk jeda/putar</span>
+                        </p>
+                    </div>
+
+                    <!-- Right Column: Song Details, Official Spotify Embed & Quick Switcher -->
+                    <div class="lg:col-span-7 flex flex-col justify-between">
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-zinc-900 text-stone-100 dark:bg-stone-100 dark:text-zinc-900 text-[10px] font-bold uppercase tracking-widest">Soundtrack Utama</span>
+                                    <span id="activePlayerSubtitle" class="text-xs font-medium text-slate-500 dark:text-slate-400">About You — The 1975</span>
+                                </div>
+                                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1.5 leading-snug" id="activePlayerTitle">
+                                    Lagu yang Selalu Mengingatkan Tentang Manda
+                                </h2>
+                            </div>
+
+                            <a id="openInSpotifyAppLink" href="https://open.spotify.com/track/3hEfpBHxgieRLz4t3kLNEg" target="_blank" rel="noopener noreferrer" class="self-start shrink-0 px-3.5 py-2 rounded-xl bg-emerald-500 text-white hover:bg-emerald-600 text-xs font-semibold shadow-sm shadow-emerald-500/20 transition-all flex items-center gap-1.5">
+                                <span>Buka di Spotify ↗</span>
+                            </a>
+                        </div>
+
+                        <!-- Official Spotify Embed Iframe -->
+                        <div class="rounded-2xl overflow-hidden shadow-md ring-1 ring-black/5 dark:ring-white/10 bg-zinc-900">
+                            <iframe id="mainSpotifyIframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3hEfpBHxgieRLz4t3kLNEg?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Pemutar Spotify Resmi"></iframe>
+                        </div>
+
+                        <!-- Romantic Quote + Quick Custom Spotify Link Switcher -->
+                        <div class="mt-4 pt-4 border-t border-slate-200/60 dark:border-slate-700/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <p class="font-serif italic text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                “Do you think I have forgotten? — tentang sesuatu yang tetap tinggal di kepala, persis seperti namamu, Manda.”
+                            </p>
+
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <input type="text" id="quickSpotifyUrlInput" placeholder="Tempel link Spotify lain..." class="w-40 sm:w-44 px-3 py-1.5 rounded-xl bg-white/85 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-blush-400">
+                                <button type="button" onclick="applyQuickSpotifyLink()" class="px-3 py-1.5 rounded-xl bg-zinc-900 dark:bg-stone-100 text-white dark:text-zinc-900 text-xs font-semibold hover:opacity-90 transition-opacity">
+                                    Ganti
+                                </button>
+                                <button type="button" id="resetAboutYouBtn" onclick="resetToAboutYou()" class="hidden px-2.5 py-1.5 rounded-xl bg-blush-500/15 text-blush-600 dark:text-blush-300 text-xs font-semibold hover:bg-blush-500/25 transition-colors" title="Kembalikan ke About You - The 1975">
+                                    Reset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: PESAN-PESAN PERASAAN -->
+        <section id="pesan-section" class="py-10 sm:py-14 scroll-mt-20">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-blush-500 dark:text-blush-400">Amplop Digital</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Pesan-Pesan Perasaan</h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-1">Klik salah satu kartu di bawah untuk membuka isinya ya, Manda.</p>
+                </div>
+
+                <button onclick="openNewMessageModal()" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-blush-500/10 dark:bg-blush-500/20 text-blush-600 dark:text-blush-300 font-semibold text-sm hover:bg-blush-500 hover:text-white transition-all flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                    <span>Tulis Pesan Baru</span>
+                </button>
+            </div>
+
+            <!-- Mood Filter Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar" id="moodFilterBar">
+                <button onclick="filterMessages('Semua')" data-filter="Semua" class="filter-pill active px-4 py-1.5 rounded-full text-xs font-semibold bg-blush-500 text-white shadow-sm transition-all whitespace-nowrap">Semua Pesan</button>
+                <button onclick="filterMessages('Kangen')" data-filter="Kangen" class="filter-pill px-4 py-1.5 rounded-full text-xs font-semibold glass-card text-slate-600 dark:text-slate-300 hover:border-blush-300 transition-all whitespace-nowrap">🌙 Lagi Kangen</button>
+                <button onclick="filterMessages('Semangat')" data-filter="Semangat" class="filter-pill px-4 py-1.5 rounded-full text-xs font-semibold glass-card text-slate-600 dark:text-slate-300 hover:border-blush-300 transition-all whitespace-nowrap">☀️ Penyemangat</button>
+                <button onclick="filterMessages('Tentangmu')" data-filter="Tentangmu" class="filter-pill px-4 py-1.5 rounded-full text-xs font-semibold glass-card text-slate-600 dark:text-slate-300 hover:border-blush-300 transition-all whitespace-nowrap">🌷 Hal Kecil Tentangmu</button>
+                <button onclick="filterMessages('Terima Kasih')" data-filter="Terima Kasih" class="filter-pill px-4 py-1.5 rounded-full text-xs font-semibold glass-card text-slate-600 dark:text-slate-300 hover:border-blush-300 transition-all whitespace-nowrap">🤍 Terima Kasih</button>
+            </div>
+
+            <!-- Messages Grid -->
+            <div id="messagesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Cards rendered dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 2: REQUEST LAGU & PLAYLIST KITA -->
+        <section id="lagu-section" class="py-10 sm:py-14 scroll-mt-20">
+            <div class="mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-purple-500 dark:text-purple-400">Playlist & Request Lagu</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Request Lagu dari Manda</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-1">Punya lagu lain yang lagi sering kamu dengerin? Request di sini dan tempel link Spotify-nya biar bisa langsung diputar di pemutar atas.</p>
+            </div>
+
+            <!-- Two Column Layout: Request Form + Requested Songs Wall -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+                
+                <!-- Left Column: Song Request Form -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6 shadow-sm">
+                    <h3 class="font-serif text-xl font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2">
+                        <span>🎶 Request Lagu Baru</span>
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Tambahkan lagu favoritmu atau lagu yang pengen kamu kasih dengar.</p>
+
+                    <form id="songRequestForm" onsubmit="handleSongSubmit(event)" class="space-y-4">
+                        <div>
+                            <label for="songTitle" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Judul Lagu *</label>
+                            <input type="text" id="songTitle" required placeholder="Contoh: Penjaga Hati" class="w-full px-4 py-2.5 rounded-xl bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blush-400 transition-all">
+                        </div>
+
+                        <div>
+                            <label for="songArtist" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Penyanyi / Artis *</label>
+                            <input type="text" id="songArtist" required placeholder="Contoh: Nadhif Basamalah" class="w-full px-4 py-2.5 rounded-xl bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blush-400 transition-all">
+                        </div>
+
+                        <div>
+                            <label for="songSpotifyLink" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Link Lagu Spotify <span class="font-normal text-slate-400">(Opsional — biar bisa diputar langsung)</span></label>
+                            <input type="url" id="songSpotifyLink" placeholder="https://open.spotify.com/track/..." class="w-full px-4 py-2.5 rounded-xl bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400 transition-all">
+                        </div>
+
+                        <div>
+                            <label for="songMood" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Suasana / Mood Lagu</label>
+                            <select id="songMood" class="w-full px-4 py-2.5 rounded-xl bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blush-400 transition-all">
+                                <option value="Kangen 🌙">Kangen 🌙</option>
+                                <option value="Bahagia ☀️">Bahagia ☀️</option>
+                                <option value="Tenang 🍃">Tenang 🍃</option>
+                                <option value="Romantis 🌷">Romantis 🌷</option>
+                                <option value="Semangat ✨">Semangat ✨</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="songNote" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Pesan / Kenapa milih lagu ini?</label>
+                            <textarea id="songNote" rows="3" placeholder="Tulis sepatah dua patah kata tentang lagu ini..." class="w-full px-4 py-2.5 rounded-xl bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blush-400 transition-all resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-blush-500 to-purple-500 text-white font-semibold text-sm shadow-md shadow-blush-500/20 hover:shadow-blush-500/35 hover:-translate-y-0.5 transition-all">
+                            Kirim Request Lagu ✨
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Column: Requested Songs Queue -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex items-center justify-between px-1">
+                        <h3 class="font-serif text-lg font-bold text-slate-800 dark:text-slate-100">
+                            Daftar Lagu Terkumpul (<span id="songCount">0</span>)
+                        </h3>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">Putar langsung di pemutar atas</span>
+                    </div>
+
+                    <div id="songsList" class="space-y-3.5">
+                        <!-- Song cards rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-12 pt-8 border-t border-slate-200/60 dark:border-slate-800 text-center">
+            <p class="font-serif italic text-slate-600 dark:text-slate-400 text-sm">
+                "Semoga hari-hari Manda selalu dipenuhi hal baik, tawa yang ringan, dan lagu-lagu yang menenangkan."
+            </p>
+            <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">
+                Dibuat dengan sepenuh hati untuk Manda ❤️
+            </p>
+        </footer>
+    </main>
+
+    <!-- MODAL 1: BACA PESAN LENGKAP -->
+    <div id="readMessageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm transition-opacity">
+        <div class="glass-card bg-white/95 dark:bg-nightCard/95 w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border border-blush-200/60 dark:border-slate-700 transform transition-all scale-95 opacity-0" id="readModalContent">
+            <div class="flex items-center justify-between mb-4">
+                <span id="modalMsgTag" class="px-3 py-1 rounded-full text-xs font-semibold bg-blush-100 dark:bg-blush-500/20 text-blush-600 dark:text-blush-300">Mood</span>
+                <button onclick="closeReadModal()" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors" aria-label="Tutup">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <h3 id="modalMsgTitle" class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">Judul Pesan</h3>
+            <p id="modalMsgDate" class="text-xs text-slate-400 mb-5">Untuk Manda</p>
+
+            <div id="modalMsgBody" class="text-slate-700 dark:text-slate-200 text-sm sm:text-base leading-relaxed space-y-3 whitespace-pre-line bg-blush-50/50 dark:bg-slate-900/50 p-5 rounded-2xl border border-blush-100/80 dark:border-slate-800 max-h-72 overflow-y-auto">
+                Isi pesan...
+            </div>
+
+            <div class="mt-6 flex items-center justify-between gap-3">
+                <button id="deleteCustomMsgBtn" onclick="deleteCurrentCustomMessage()" class="hidden px-3.5 py-2.5 rounded-xl text-xs font-semibold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors">
+                    Hapus Pesan Ini
+                </button>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button onclick="sendHeartReaction(event)" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blush-500 to-pink-500 text-white font-semibold text-sm shadow-md hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+                        <span>❤️ Kirim Peluk (<span id="modalHeartCount">0</span>)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: TULIS PESAN BARU -->
+    <div id="newMessageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="glass-card bg-white/95 dark:bg-nightCard/95 w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border border-blush-200/60 dark:border-slate-700">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif text-2xl font-bold text-slate-900 dark:text-white">Tulis Pesan untuk Manda</h3>
+                <button onclick="closeNewMessageModal()" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <form onsubmit="handleNewMessageSubmit(event)" class="space-y-4">
+                <div>
+                    <label for="newMsgTitle" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Judul Amplop *</label>
+                    <input type="text" id="newMsgTitle" required placeholder="Contoh: Buka pas kamu lagi hujan-hujanan" class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blush-400">
+                </div>
+
+                <div>
+                    <label for="newMsgCategory" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Kategori Perasaan</label>
+                    <select id="newMsgCategory" class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blush-400">
+                        <option value="Kangen">🌙 Lagi Kangen</option>
+                        <option value="Semangat">☀️ Penyemangat</option>
+                        <option value="Tentangmu">🌷 Hal Kecil Tentangmu</option>
+                        <option value="Terima Kasih">🤍 Terima Kasih</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="newMsgBody" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Isi Pesan *</label>
+                    <textarea id="newMsgBody" rows="4" required placeholder="Tulis pesan tulus kamu buat Manda di sini..." class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blush-400 resize-none"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeNewMessageModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-blush-500 text-white text-sm font-semibold shadow-md hover:bg-blush-600 transition-colors">Simpan Pesan 💌</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+        <div class="px-5 py-3 rounded-2xl bg-slate-900/90 dark:bg-white/95 text-white dark:text-slate-900 text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2.5 backdrop-blur-md">
+            <span id="toastIcon">✨</span>
+            <span id="toastText">Notifikasi</span>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           DATA AWAL & PENYIMPANAN LOCALSTORAGE
+           ========================================================================== */
+        const DEFAULT_MESSAGES = [
+            {
+                id: 'msg-1',
+                title: 'Buka Saat Kamu Lagi Capek',
+                category: 'Semangat',
+                emoji: '☀️',
+                date: 'Catatan Hangat',
+                preview: 'Kalau hari ini terasa berat banget buat kamu, istirahat sebentar ya Manda...',
+                body: 'Hai Manda,\n\nKalau hari ini terasa berat banget buat kamu, tarik napas pelan-pelan dan istirahat sebentar ya. Kamu nggak harus selalu kuat setiap detik, dan kamu nggak harus menyelesaikan semuanya sendirian hari ini.\n\nKamu udah melakukan yang terbaik sejauh ini, dan aku selalu bangga sama langkah-langkah kecil yang kamu ambil. Jangan lupa minum air putih dan tidur yang cukup malam ini ya!',
+                hearts: 12,
+                isCustom: false
+            },
+            {
+                id: 'msg-2',
+                title: 'Hal-Hal Kecil Tentangmu',
+                category: 'Tentangmu',
+                emoji: '🌷',
+                date: 'Tentang Manda',
+                preview: 'Ada banyak hal sederhana dari cara kamu cerita dan ketawa yang selalu bikin hari...',
+                body: 'Manda,\n\nKadang aku suka mikir, kok bisa ya hal-hal sederhana dari kamu—kayak cara kamu antusias nyeritain sesuatu, cara kamu ketawa, atau bahkan pas kamu lagi bengong—selalu berhasil bikin suasana jadi lebih hangat.\n\nTetap jadi Manda yang apa adanya ya, karena versi kamu yang sekarang udah lebih dari cukup.',
+                hearts: 18,
+                isCustom: false
+            },
+            {
+                id: 'msg-3',
+                title: 'Tentang Lagu "About You" & Kamu',
+                category: 'Kangen',
+                emoji: '🌙',
+                date: 'Soundtrack Kita',
+                preview: 'Setiap kali intro "About You" dari The 1975 mulai berputar, pikiran selalu pulang ke kamu...',
+                body: 'Hai Manda,\n\nSetiap kali intro lagu "About You" dari The 1975 mulai berputar, entah kenapa pikiran selalu otomatis pulang ke kamu. Ada rasa hangat sekaligus rindu yang tenang di setiap nadanya.\n\nDi tengah sibuknya hari masing-masing, ada nama kamu yang sering banget mampir di pikiran. Semoga di mana pun kamu berada sekarang, kamu lagi dikelilingi hal-hal yang bikin kamu senyum ya.',
+                hearts: 24,
+                isCustom: false
+            },
+            {
+                id: 'msg-4',
+                title: 'Terima Kasih Sudah Hadir',
+                category: 'Terima Kasih',
+                emoji: '🤍',
+                date: 'Dari Hati',
+                preview: 'Makasih udah jadi bagian dari cerita yang menyenangkan buat dikenang...',
+                body: 'Untuk Manda,\n\nTerima kasih ya sudah hadir dan ngasih warna yang beda di hari-hariku. Makasih udah mau dengerin cerita-cerita random, makasih udah sabar, dan makasih udah jadi sosok yang menyenangkan buat dikenal.\n\nSemoga hal-hal baik selalu nemuin jalan pulang ke kamu.',
+                hearts: 15,
+                isCustom: false
+            }
+        ];
+
+        const DEFAULT_SONGS = [
+            {
+                id: 'song-about-you',
+                title: 'About You',
+                artist: 'The 1975',
+                spotifyTrackId: '3hEfpBHxgieRLz4t3kLNEg',
+                mood: 'Romantis 🌷',
+                note: 'Lagu utama untuk Manda — karena di antara keramaian apa pun, pikiran selalu kembali tentang kamu.',
+                likes: 19,
+                likedByMe: true,
+                addedBy: 'Untuk Manda',
+                isFeatured: true
+            }
+        ];
+
+        // State Aplikasi
+        let messages = [];
+        let songs = [];
+        let activeFilter = 'Semua';
+        let activeModalMessageId = null;
+
+        // Ekstrak Spotify Track ID dari URL (misal: https://open.spotify.com/track/3hEfpBHxgieRLz4t3kLNEg?si=...)
+        function extractSpotifyTrackId(url) {
+            if (!url) return null;
+            const match = url.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?track\/([a-zA-Z0-9]+)/);
+            return match ? match[1] : null;
+        }
+
+        // Load data dari localStorage dengan fallback aman (v3 untuk Spotify Embed asli)
+        function loadState() {
+            try {
+                const savedMsgs = localStorage.getItem('manda_messages_v3');
+                const savedSongs = localStorage.getItem('manda_songs_v3');
+                messages = savedMsgs ? JSON.parse(savedMsgs) : [...DEFAULT_MESSAGES];
+                songs = savedSongs ? JSON.parse(savedSongs) : [...DEFAULT_SONGS];
+            } catch (e) {
+                messages = [...DEFAULT_MESSAGES];
+                songs = [...DEFAULT_SONGS];
+            }
+        }
+
+        function saveMessages() {
+            try {
+                localStorage.setItem('manda_messages_v3', JSON.stringify(messages));
+            } catch (e) { /* Ignore storage quota errors */ }
+        }
+
+        function saveSongs() {
+            try {
+                localStorage.setItem('manda_songs_v3', JSON.stringify(songs));
+            } catch (e) { /* Ignore storage quota errors */ }
+        }
+
+        /* ==========================================================================
+           RENDER PESAN-PESAN PERASAAN
+           ========================================================================== */
+        function renderMessages() {
+            const grid = document.getElementById('messagesGrid');
+            const filtered = activeFilter === 'Semua'
+                ? messages
+                : messages.filter(m => m.category === activeFilter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-card rounded-3xl p-10 text-center">
+                        <p class="text-slate-500 dark:text-slate-400 text-sm">Belum ada pesan di kategori ini. Yuk tulis pesan baru untuk Manda!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(msg => `
+                <article onclick="openReadModal('${msg.id}')" class="glass-card rounded-3xl p-6 cursor-pointer group hover:-translate-y-1 hover:shadow-xl hover:shadow-blush-500/10 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-blush-200/40 dark:from-blush-500/10 to-transparent rounded-bl-full pointer-events-none"></div>
+                    
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blush-100/80 dark:bg-blush-500/20 text-blush-600 dark:text-blush-300">
+                                <span>${msg.emoji || '💌'}</span>
+                                <span>${escapeHTML(msg.category)}</span>
+                            </span>
+                            <span class="text-xs text-slate-400 dark:text-slate-500">${escapeHTML(msg.date)}</span>
+                        </div>
+
+                        <h3 class="font-serif text-xl font-bold text-slate-900 dark:text-white group-hover:text-blush-500 dark:group-hover:text-blush-400 transition-colors mb-2">
+                            ${escapeHTML(msg.title)}
+                        </h3>
+
+                        <p class="text-slate-600 dark:text-slate-300 text-sm line-clamp-2 leading-relaxed">
+                            ${escapeHTML(msg.preview || msg.body)}
+                        </p>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-200/50 dark:border-slate-700/50 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-blush-500 dark:text-blush-400 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                            Buka Amplop <span>→</span>
+                        </span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                            ❤️ ${msg.hearts}
+                        </span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function filterMessages(category) {
+            activeFilter = category;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'filter-pill active px-4 py-1.5 rounded-full text-xs font-semibold bg-blush-500 text-white shadow-sm transition-all whitespace-nowrap';
+                } else {
+                    btn.className = 'filter-pill px-4 py-1.5 rounded-full text-xs font-semibold glass-card text-slate-600 dark:text-slate-300 hover:border-blush-300 transition-all whitespace-nowrap';
+                }
+            });
+            renderMessages();
+        }
+
+        /* ==========================================================================
+           MODAL BACA PESAN, KIRIM PELUK & TULIS PESAN BARU
+           ========================================================================== */
+        function openReadModal(id) {
+            const msg = messages.find(m => m.id === id);
+            if (!msg) return;
+
+            activeModalMessageId = id;
+            document.getElementById('modalMsgTag').textContent = `${msg.emoji || '💌'} ${msg.category}`;
+            document.getElementById('modalMsgTitle').textContent = msg.title;
+            document.getElementById('modalMsgDate').textContent = `${msg.date} • Khusus untuk Manda`;
+            document.getElementById('modalMsgBody').textContent = msg.body;
+            document.getElementById('modalHeartCount').textContent = msg.hearts;
+
+            const deleteBtn = document.getElementById('deleteCustomMsgBtn');
+            if (msg.isCustom) {
+                deleteBtn.classList.remove('hidden');
+            } else {
+                deleteBtn.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('readMessageModal');
+            const content = document.getElementById('readModalContent');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            requestAnimationFrame(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            });
+        }
+
+        function closeReadModal() {
+            const modal = document.getElementById('readMessageModal');
+            const content = document.getElementById('readModalContent');
+            content.classList.add('scale-95', 'opacity-0');
+            content.classList.remove('scale-100', 'opacity-100');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                activeModalMessageId = null;
+            }, 180);
+        }
+
+        function sendHeartReaction(event) {
+            if (!activeModalMessageId) return;
+            const msg = messages.find(m => m.id === activeModalMessageId);
+            if (!msg) return;
+
+            msg.hearts += 1;
+            document.getElementById('modalHeartCount').textContent = msg.hearts;
+            saveMessages();
+            renderMessages();
+
+            // Efek hati melayang dari posisi tombol diklik
+            const rect = event.currentTarget.getBoundingClientRect();
+            const hearts = ['❤️', '💖', '🌷', '🤍'];
+            for (let i = 0; i < 4; i++) {
+                const heartEl = document.createElement('span');
+                heartEl.textContent = hearts[i % hearts.length];
+                heartEl.className = 'floating-heart text-xl';
+                heartEl.style.left = `${rect.left + rect.width / 2 + (Math.random() * 50 - 25)}px`;
+                heartEl.style.top = `${rect.top - 10}px`;
+                document.body.appendChild(heartEl);
+                setTimeout(() => heartEl.remove(), 1450);
+            }
+
+            showToast('❤️', 'Peluk hangat terkirim untuk Manda!');
+        }
+
+        function deleteCurrentCustomMessage() {
+            if (!activeModalMessageId) return;
+            messages = messages.filter(m => m.id !== activeModalMessageId);
+            saveMessages();
+            renderMessages();
+            closeReadModal();
+            showToast('🗑️', 'Pesan berhasil dihapus');
+        }
+
+        function openNewMessageModal() {
+            const modal = document.getElementById('newMessageModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeNewMessageModal() {
+            const modal = document.getElementById('newMessageModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleNewMessageSubmit(e) {
+            e.preventDefault();
+            const title = document.getElementById('newMsgTitle').value.trim();
+            const category = document.getElementById('newMsgCategory').value;
+            const body = document.getElementById('newMsgBody').value.trim();
+            if (!title || !body) return;
+
+            const emojiMap = {
+                'Kangen': '🌙',
+                'Semangat': '☀️',
+                'Tentangmu': '🌷',
+                'Terima Kasih': '🤍'
+            };
+
+            const newMsg = {
+                id: 'msg-' + Date.now(),
+                title,
+                category,
+                emoji: emojiMap[category] || '💌',
+                date: 'Baru Ditulis',
+                preview: body.slice(0, 95) + (body.length > 95 ? '...' : ''),
+                body,
+                hearts: 1,
+                isCustom: true
+            };
+
+            messages.unshift(newMsg);
+            saveMessages();
+            renderMessages();
+            e.target.reset();
+            closeNewMessageModal();
+            showToast('💌', 'Amplop pesan baru untuk Manda tersimpan!');
+        }
+
+        /* ==========================================================================
+           REQUEST LAGU, ANIMASI VINYL & PEMUTAR SPOTIFY EMBED RESMI
+           ========================================================================== */
+        function toggleVinylSpin() {
+            const disc = document.getElementById('vinylDisc');
+            const eq = document.getElementById('vinylEq');
+            const isPaused = disc.classList.toggle('vinyl-paused');
+            if (isPaused) {
+                eq.classList.remove('eq-playing');
+                showToast('⏸️', 'Animasi piringan hitam dijeda');
+            } else {
+                eq.classList.add('eq-playing');
+                showToast('💿', 'Piringan hitam kembali berputar');
+            }
+        }
+
+        function setMainSpotifyPlayer(trackId, title, artist) {
+            const iframe = document.getElementById('mainSpotifyIframe');
+            const playerTitle = document.getElementById('activePlayerTitle');
+            const playerSubtitle = document.getElementById('activePlayerSubtitle');
+            const appLink = document.getElementById('openInSpotifyAppLink');
+            const resetBtn = document.getElementById('resetAboutYouBtn');
+
+            // Update elemen visual vinyl & sampul album monokrom
+            const vinylCenterTitle = document.getElementById('vinylCenterTitle');
+            const sleeveTrackTitle = document.getElementById('sleeveTrackTitle');
+            const sleeveArtistName = document.getElementById('sleeveArtistName');
+            const disc = document.getElementById('vinylDisc');
+            const eq = document.getElementById('vinylEq');
+
+            iframe.src = `https://open.spotify.com/embed/track/${trackId}?utm_source=generator&theme=0`;
+            appLink.href = `https://open.spotify.com/track/${trackId}`;
+
+            // Pastikan piringan hitam berputar saat lagu baru dipilih
+            disc.classList.remove('vinyl-paused');
+            eq.classList.add('eq-playing');
+
+            if (trackId === '3hEfpBHxgieRLz4t3kLNEg') {
+                playerTitle.textContent = 'Lagu yang Selalu Mengingatkan Tentang Manda';
+                playerSubtitle.textContent = 'About You — The 1975';
+                vinylCenterTitle.textContent = 'About You';
+                sleeveTrackTitle.textContent = 'About You';
+                sleeveArtistName.textContent = 'Untuk Manda';
+                resetBtn.classList.add('hidden');
+            } else {
+                playerTitle.textContent = title || 'Lagu Pilihan Manda';
+                playerSubtitle.textContent = artist || 'Spotify Track';
+                vinylCenterTitle.textContent = title || 'Pilihan Manda';
+                sleeveTrackTitle.textContent = title || 'Pilihan Manda';
+                sleeveArtistName.textContent = artist || 'Request Lagu';
+                resetBtn.classList.remove('hidden');
+            }
+
+            // Gulir halus ke pemutar utama di atas
+            document.getElementById('spotify-player-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast('🎧', `Memuat "${title || 'Lagu'}" di pemutar Spotify!`);
+        }
+
+        function applyQuickSpotifyLink() {
+            const input = document.getElementById('quickSpotifyUrlInput');
+            const trackId = extractSpotifyTrackId(input.value.trim());
+            if (!trackId) {
+                showToast('⚠️', 'Masukkan tautan track Spotify yang valid (open.spotify.com/track/...)');
+                return;
+            }
+            setMainSpotifyPlayer(trackId, 'Lagu Pilihan Baru', 'Diputar dari Spotify');
+            input.value = '';
+        }
+
+        function resetToAboutYou() {
+            setMainSpotifyPlayer('3hEfpBHxgieRLz4t3kLNEg', 'About You', 'The 1975');
+        }
+
+        function renderSongs() {
+            const list = document.getElementById('songsList');
+            document.getElementById('songCount').textContent = songs.length;
+
+            list.innerHTML = songs.map(song => {
+                const query = encodeURIComponent(`${song.title} ${song.artist}`);
+                const spotifyUrl = song.spotifyTrackId
+                    ? `https://open.spotify.com/track/${song.spotifyTrackId}`
+                    : `https://open.spotify.com/search/${query}`;
+                const youtubeUrl = `https://www.youtube.com/results?search_query=${query}`;
+
+                return `
+                    <div class="glass-card rounded-2xl p-4 sm:p-5 transition-all hover:shadow-md ${song.isFeatured ? 'border-blush-300/80 dark:border-blush-500/40 ring-1 ring-blush-400/20' : ''} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blush-400 to-purple-500 text-white flex items-center justify-center shrink-0 shadow-sm font-bold text-lg">
+                                ${song.isFeatured ? '★' : '🎵'}
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h4 class="font-bold text-slate-900 dark:text-white text-base leading-snug">${escapeHTML(song.title)}</h4>
+                                    ${song.isFeatured ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blush-500 text-white">Lagu Utama</span>' : ''}
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-purple-100/80 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300">
+                                        ${escapeHTML(song.mood)}
+                                    </span>
+                                </div>
+                                <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">${escapeHTML(song.artist)}</p>
+                                ${song.note ? `<p class="text-xs text-slate-600 dark:text-slate-300 mt-2 italic bg-white/50 dark:bg-slate-800/50 px-3 py-1.5 rounded-xl border border-slate-100 dark:border-slate-700/60">"${escapeHTML(song.note)}"</p>` : ''}
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-end gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800">
+                            ${song.spotifyTrackId ? `
+                                <button type="button" onclick="setMainSpotifyPlayer('${song.spotifyTrackId}', '${escapeHTML(song.title).replace(/'/g, "\\'")}', '${escapeHTML(song.artist).replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-white hover:bg-emerald-600 text-xs font-semibold shadow-sm transition-colors flex items-center gap-1">
+                                    <span>▶ Putar di Atas</span>
+                                </button>
+                            ` : `
+                                <a href="${spotifyUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500 hover:text-white text-xs font-semibold transition-colors" title="Cari di Spotify">
+                                    Spotify ↗
+                                </a>
+                            `}
+                            <a href="${youtubeUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-700 dark:text-rose-300 hover:bg-rose-500 hover:text-white text-xs font-semibold transition-colors" title="Cari di YouTube">
+                                YouTube ↗
+                            </a>
+
+                            <!-- Like / Upvote Button -->
+                            <button onclick="toggleSongLike('${song.id}')" class="px-3 py-1.5 rounded-xl ${song.likedByMe ? 'bg-blush-500 text-white' : 'bg-blush-500/10 text-blush-600 dark:text-blush-300 hover:bg-blush-500/20'} text-xs font-semibold transition-all flex items-center gap-1">
+                                <span>❤️</span>
+                                <span>${song.likes}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleSongSubmit(e) {
+            e.preventDefault();
+            const title = document.getElementById('songTitle').value.trim();
+            const artist = document.getElementById('songArtist').value.trim();
+            const spotifyRawLink = document.getElementById('songSpotifyLink').value.trim();
+            const mood = document.getElementById('songMood').value;
+            const note = document.getElementById('songNote').value.trim();
+
+            if (!title || !artist) return;
+
+            const extractedTrackId = extractSpotifyTrackId(spotifyRawLink);
+
+            const newSong = {
+                id: 'song-' + Date.now(),
+                title,
+                artist,
+                spotifyTrackId: extractedTrackId,
+                mood,
+                note,
+                likes: 1,
+                likedByMe: true,
+                addedBy: 'Manda'
+            };
+
+            // Sisipkan setelah lagu utama agar "About You - The 1975" tetap berada di urutan teratas
+            const featuredIndex = songs.findIndex(s => s.isFeatured);
+            if (featuredIndex !== -1) {
+                songs.splice(featuredIndex + 1, 0, newSong);
+            } else {
+                songs.unshift(newSong);
+            }
+
+            saveSongs();
+            renderSongs();
+            e.target.reset();
+            showToast('🎶', `Lagu "${title}" berhasil masuk ke daftar request!`);
+        }
+
+        function toggleSongLike(id) {
+            const song = songs.find(s => s.id === id);
+            if (!song) return;
+            if (song.likedByMe) {
+                song.likes = Math.max(0, song.likes - 1);
+                song.likedByMe = false;
+            } else {
+                song.likes += 1;
+                song.likedByMe = true;
+            }
+            saveSongs();
+            renderSongs();
+        }
+
+        /* ==========================================================================
+           THEME TOGGLE, TOAST & UTILITIES
+           ========================================================================== */
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            try {
+                localStorage.setItem('manda_theme', isDark ? 'dark' : 'light');
+            } catch (e) {}
+            showToast(isDark ? '🌙' : '☀️', isDark ? 'Mode Malam Berbintang aktif' : 'Mode Pastel Hangat aktif');
+        }
+
+        let toastTimeout = null;
+        function showToast(icon, text) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastIcon').textContent = icon;
+            document.getElementById('toastText').textContent = text;
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2800);
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Tutup modal jika klik area backdrop di luar kotak
+        document.getElementById('readMessageModal').addEventListener('click', function(e) {
+            if (e.target === this) closeReadModal();
+        });
+        document.getElementById('newMessageModal').addEventListener('click', function(e) {
+            if (e.target === this) closeNewMessageModal();
+        });
+
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                if (localStorage.getItem('manda_theme') === 'dark') {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+
+            loadState();
+            renderMessages();
+            renderSongs();
+        });
+    </script>
+</body>
+</html>
